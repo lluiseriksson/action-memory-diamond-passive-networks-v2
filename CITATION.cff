@@ -7,7 +7,7 @@ authors:
     family-names: Eriksson
     affiliation: "Independent Researcher, Östersund, Sweden"
     email: editor@airr.science
-version: "v1.0.4"
+version: "v1.0.5"
 date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2"
