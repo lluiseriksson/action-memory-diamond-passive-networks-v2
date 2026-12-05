@@ -59,7 +59,7 @@ Both faces are attained. Equivalently, for $A\ge 2B$,
 \]
 The upper face is a quantized return cost: the complementary arc must rotate the subspace back, while the full-circle trace action is exactly $2\pi$ times the McMillan degree. Sufficiency is proved constructively by an explicit closed-form compiler of normalized rank-one Blaschke--Potapov gates realizing every interior point and both faces, including rank-deficient and orthogonal cases. When the endpoint subspaces coincide ($B=0$), the attainable action set changes discontinuously to $\{0\}$ for $d=0$ and $[0,2\pi d)$ (upper endpoint open) for $d\ge 1$; the trivial edge case $k=0$ obeys the same $B=0$ law.
 
-We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three mutually orthogonal target lines at cube roots of unity each admit degree-one pairwise interpolants yet jointly require minimum degree two, witnessed both by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$ and gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$ and by an explicit two-factor Blaschke--Potapov realization. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the noisy certificate soundness, and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and exact unitary realizations are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.2}).
+We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three mutually orthogonal target lines at cube roots of unity each admit degree-one pairwise interpolants yet jointly require minimum degree two, witnessed both by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$ and gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$ and by an explicit two-factor Blaschke--Potapov realization. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the noisy certificate soundness, and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and exact unitary realizations are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.3}).
 \end{abstract}
 
 \noindent\textbf{Keywords:} rational inner matrix; Wigner--Smith delay; McMillan degree; Blaschke--Potapov product; Grassmannian; passive network; boundary Nevanlinna--Pick interpolation; formal verification.
@@ -67,7 +67,7 @@ We further derive fail-closed one-sided noisy degree certificates under explicit
 \section{One routing event, two coupled resources}
 \label{sec:intro}
 
-For a lossless causal finite-dimensional discrete-time network, the boundary transfer matrix $S(e^{i\theta})\in U(N)$ is unitary on the unit circle $\TT=\{z\in\CC:|z|=1\}$ and its Wigner--Smith proper-delay matrix
+For a passive lossless (conservative, finite-dimensional, discrete-time) network, the boundary transfer matrix $S(e^{i\theta})\in U(N)$ is unitary on the unit circle $\TT=\{z\in\CC:|z|=1\}$ and its Wigner--Smith proper-delay matrix
 \begin{equation}
   Q(\theta) = -i\,S(e^{i\theta})^*\,\frac{d}{d\theta}S(e^{i\theta})
   \label{eq:ws-delay}
@@ -143,12 +143,12 @@ Note that $0\le r\le \min(k,N-k)$ and $0\le B\le \frac{\pi}{2}r$. The arc action
   A_I(S) = \int_{\theta_0}^{\theta_1} \tr Q(\theta)\,d\theta.
   \label{eq:arc-action}
 \end{equation}
-For every finite rational inner $S$ regular on $\TT$, $Q(\theta)\succeq 0$ everywhere on $\TT$ and the full-circle trace action satisfies the quantization identity
+For every finite rational inner $S$ regular on $\TT$, $Q(\theta)\succeq 0$ everywhere on $\TT$ and the full-circle trace action satisfies the classical winding--degree quantization identity
 \begin{equation}
   \int_0^{2\pi} \tr Q(\theta)\,d\theta = 2\pi\wind(\det S) = 2\pi\degMcM S,
   \label{eq:full-circle}
 \end{equation}
-which follows directly from a finite rank-one Blaschke--Potapov factorization~\cite{Potapov1955,Alpay2016}: each factor has a single zero in $\DD$ and its pole strictly outside $\overline{\DD}$ (or at $\infty$), so no pole-zero cancellation can occur across factors and the factor count equals both $\wind(\det S)$ and $\degMcM S$ (see Appendix~\ref{app:regularity}).
+which follows directly from a minimal rank-one Blaschke--Potapov factorization $S(z)=F_1(z)\cdots F_n(z)U_0$~\cite{Potapov1955}, \cite[Thm.~3.1]{Alpay2016} (for square finite rational inner matrices, the minimal Blaschke--Potapov factor count $n$, the determinant winding $\wind(\det S)$, and the McMillan degree $\degMcM S$ all coincide; see Appendix~\ref{app:regularity}).
 
 \section{The exact action--memory diamond}
 \label{sec:main}
@@ -166,7 +166,6 @@ Let $N\ge 1$, let $I=[\theta_0,\theta_1]$ be a proper arc ($0<\theta_1-\theta_0<
     d \ge r \qquad \text{and} \qquad 2B \le A \le 2\pi d - 2B.
     \label{eq:diamond}
   \end{equation}
-  To realize an arbitrary pair of endpoint $k$-planes $(Y_0,Y_1)$ (with canonical angles $\beta_j$), choose any constant unitary $U_0\in U(N)$ satisfying $U_0 X=Y_0$, apply the statement above to the pair $(X,\,U_0^* Y_1)$ (which has the same canonical angles $\beta_j$), and left-multiply the resulting transfer by $U_0$; this leaves $\degMcM S$ and $Q(\theta)$ unchanged while achieving $S(\zeta_0)X=Y_0$ and $S(\zeta_1)X=Y_1$.
   \item If $B=0$ (i.e., $Y=X$), the exact attainable set of $(A,d)$ is
   \begin{equation}
     (d\ge 0 \;\text{and}\; A = 0) \qquad \text{or} \qquad (d\ge 1 \;\text{and}\; 0 < A < 2\pi d).
@@ -175,6 +174,7 @@ Let $N\ge 1$, let $I=[\theta_0,\theta_1]$ be a proper arc ($0<\theta_1-\theta_0<
   Equivalently, for $d=0$ the attainable action set is $\{0\}$, and for $d\ge 1$ it is the half-open interval $[0,2\pi d)$.
   \item In the trivial edge case $k=0$ ($X=Y=\{0\}$, $B=0$, $r=0$), the subspace constraints hold vacuously and the attainable $(A,d)$ region is again exactly~\eqref{eq:b-zero}.
 \end{enumerate}
+For both items~1 and~2, realizing an arbitrary prescribed pair of endpoint $k$-planes $(Y_0,Y_1)$ (with canonical angles $\beta_j$) reduces to the normalized statement above: choose any constant unitary $U_0\in U(N)$ with $U_0 X=Y_0$, apply the theorem to $(X,\,U_0^* Y_1)$ (which shares the same canonical angles $\beta_j$), and left-multiply the resulting transfer by $U_0$; this leaves $\degMcM S$ and $Q(\theta)$ unchanged while achieving $S(\zeta_0)X=Y_0$ and $S(\zeta_1)X=Y_1$.
 \end{theorem}
 
 \begin{corollary}[Exact least memory at prescribed action]
@@ -223,7 +223,15 @@ By positive semidefiniteness of $H(t)$ (verified in full in Appendix~\ref{app:bl
 \[
   2\|K(t)\|_* \le \tr H_{11}(t) + \tr H_{22}(t) = \tr H(t).
 \]
-By the Grassmann Finsler length theorem for arbitrary unitarily invariant norms~\cite[Thm.~1]{Qiu2005}, \cite[Thm.~20]{Antezana2014}---whose minimal-length lower bound holds for every symmetric gauge function, including the non-strictly-convex trace norm $\|\cdot\|_1$ (strict convexity is needed only for geodesic uniqueness, not for the lower bound), and extends from piecewise-$C^1$ paths to absolutely continuous paths by standard mollification (note that $S(e^{i\theta})$ in Theorem~\ref{thm:diamond} is real-analytic on $\TT$)---the trace-norm length $\int_a^b \|\dot{P}(t)\|_1\,dt$ of any path joining $P(a)$ to $P(b)$ is at least $2\sum_{j=1}^k \beta_j$. Integrating gives~\eqref{eq:speed}.
+To convert this pointwise bound into~\eqref{eq:speed} directly for any absolutely continuous path without appealing to Finsler geodesic uniqueness or unitary mollification, recall that $d_1(E,F)=\sum_{j=1}^k \beta_j(E,F)$ is a metric on $\Gr(k,N)$~\cite[Thm.~1]{Qiu2005} (satisfying the triangle inequality) and that $\|P_E-P_F\|_1 = 2\sum_{j=1}^k\sin\delta_j(E,F)$ by the CS decomposition of two rank-$k$ projectors. For any partition $a=t_0<t_1<\dots<t_M=b$, the triangle inequality gives
+\[
+  2\sum_{j=1}^k \beta_j\bigl(X(a),X(b)\bigr) \le \sum_{m=1}^M 2\,d_1\bigl(X(t_{m-1}),X(t_m)\bigr).
+\]
+By uniform continuity of $P$ on $[a,b]$, the maximum adjacent principal angle $\eta_M=\max_{m,j}\delta_{m,j}$ satisfies $\eta_M\to 0$ as the mesh $\max_m(t_m-t_{m-1})\to 0$. Since $\delta \le \frac{\eta_M}{\sin\eta_M}\sin\delta$ on $[0,\eta_M]$ (whenever $\eta_M\in(0,\pi/2)$), the fundamental theorem of calculus for absolutely continuous $P$ gives
+\[
+  2\sum_{j=1}^k \beta_j \le \frac{\eta_M}{\sin\eta_M}\sum_{m=1}^M \|P(t_m)-P(t_{m-1})\|_1 \le \frac{\eta_M}{\sin\eta_M}\int_a^b \|\dot{P}(t)\|_1\,dt \le \frac{\eta_M}{\sin\eta_M}\int_a^b \tr H(t)\,dt.
+\]
+Letting the mesh shrink to $0$ sends $\eta_M/\sin\eta_M\to 1$ and yields~\eqref{eq:speed} directly (matching the trace-norm Finsler length bound of~\cite[Thm.~20]{Antezana2014}).
 \end{proof}
 
 \begin{proof}[Proof of necessity in Theorem~\ref{thm:diamond}]
@@ -361,7 +369,7 @@ Finally, Corollary~\ref{cor:dmin} follows directly from the equivalence $A\le 2\
 
 \begin{remark}[Closed-form greedy compiler]
 \label{rem:compiler}
-The proof of Theorem~\ref{thm:diamond} is directly algorithmic and requires no numerical optimization. Given any feasible $(A,d)$ with $B>0$, take $n=d$, set $q_1=1+(n-r)$ and $q_j=1$ for $j\ge 2$, and use equal subdivisions $\alpha_{j\ell}=\beta_j/q_j$. Initialize every gate phase at its lower bound $2\alpha_{j\ell}$ and greedily distribute the surplus $A-2B$ across gate capacities $2\pi-4\alpha_{j\ell}$. Equations~\eqref{eq:rho-formula}, \eqref{eq:gate-t}, and~\eqref{eq:gate-phi} then return every Blaschke zero $\rho_{j\ell}$ and unit vector $v_{j\ell}$ in closed form.
+The proof of Theorem~\ref{thm:diamond} is directly algorithmic and requires no numerical optimization. Given any feasible $(A,d)$ with $B>0$, take $n=d$, set $q_1=1+(n-r)$ and $q_j=1$ for $j\ge 2$, and use equal subdivisions $\alpha_{j\ell}=\beta_j/q_j$. Initialize every gate phase at its lower bound $2\alpha_{j\ell}$ and greedily distribute the surplus $A-2B$ across gate capacities $2\pi-4\alpha_{j\ell}$. Equations~\eqref{eq:rho-formula}, \eqref{eq:gate-t}, and~\eqref{eq:gate-phi} then return every Blaschke zero $\rho_{j\ell}$ and unit vector $v_{j\ell}$ in closed form (with Lemma~\ref{lem:gate}'s explicit orthogonal branch $\delta_{j\ell}=\pi$, $t=1/2$, $\varphi=0$ whenever $\alpha_{j\ell}=\pi/2$, avoiding the $0/0$ denominator in~\eqref{eq:gate-phi}).
 \end{remark}
 
 \section{Sharp examples and discontinuities}
@@ -479,7 +487,7 @@ certifies $\operatorname{Im}(p_1 p_2 p_3)\ne 0$ and therefore excludes any rank-
 \section{Formal machine verification and reproducible audit}
 \label{sec:verification}
 
-The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.2}):
+The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.3}):
 
 \begin{enumerate}
   \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} (\path{lean/ActionMemoryDiamond/}, compiled under \texttt{lean -DwarningAsError=true} with $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{native\_decide}, and $0$ custom axioms verified by \path{AuditAxioms.lean}):
@@ -514,7 +522,7 @@ The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~
     Noisy cycle witness ($\varepsilon=0.015$): rank-$2$ cert.\ / rank-$1$ false pos. & $1{,}024/1{,}024$ \;|\; $0/1{,}024$ & $1{,}024$ \;|\; $0$ \\
     \bottomrule
   \end{tabularx}
-  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.2}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
+  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.3}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
   \label{tab:numerics}
 \end{table}
 
@@ -536,7 +544,7 @@ Proposition~\ref{prop:three-node} marks the boundary of the two-point theory: in
 All \LaTeX{} sources, standalone Lean~4.36.0 formal proofs, AST-audited zero-float SymPy verifiers, numerical campaign scripts, vector figures, and \texttt{pytest -W error} tests are publicly archived under the MIT license at
 \begin{center}
   \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2}\\
-  (release tag \texttt{v1.0.2})
+  (release tag \texttt{v1.0.3})
 \end{center}
 with canonical AIRR.SCIENCE record at\\
 \url{https://airr.science/papers/ARR-2026-1CYF5ZA33T9A2AD6/}.
@@ -565,7 +573,7 @@ Taking the trace and using $\tr(V H_{22} V^*)=\tr(V^* V H_{22})\le \tr H_{22}$ a
   2\|K\|_* \le \tr H_{11} + \tr H_{22} = \tr H.
   \label{eq:block-trace}
 \end{equation}
-For the projector path $P(t)=U(t)P_0 U(t)^*$ with $\dot{U}=i U H$, direct differentiation gives $\dot{P}=i U[H,P_0]U^*$. Relative to $P_0\oplus(I-P_0)$, the commutator $[H,P_0]$ has off-diagonal blocks $-K$ and $K^*$, so $\|\dot{P}\|_1=\|[H,P_0]\|_1=2\|K\|_*$. Combining~\eqref{eq:block-trace} with the trace-norm Grassmann geodesic bound~\cite[Thm.~1]{Qiu2005}, \cite[Thm.~20]{Antezana2014} proves Lemma~\ref{lem:speed} under absolute continuity.
+For the projector path $P(t)=U(t)P_0 U(t)^*$ with $\dot{U}=i U H$, direct differentiation gives $\dot{P}=i U[H,P_0]U^*$. Relative to $P_0\oplus(I-P_0)$, the commutator $[H,P_0]$ has off-diagonal blocks $-K$ and $K^*$, so $\|\dot{P}\|_1=\|[H,P_0]\|_1=2\|K\|_*$. Combining~\eqref{eq:block-trace} with the polygonal triangle-inequality argument in the proof of Lemma~\ref{lem:speed} establishes~\eqref{eq:speed} directly for any absolutely continuous unitary path.
 
 \subsection{Why one Potapov factor changes at most one support direction}
 \label{app:potapov-rank}
@@ -587,7 +595,7 @@ whose full-circle integral is $\int_0^{2\pi} p_a(\theta)\,d\theta = 2\pi$. A ran
 \[
   Q_S(\theta) = \sum_{j=1}^n U_0^*\,F_n(e^{i\theta})^*\cdots F_{j+1}(e^{i\theta})^*\,Q_{F_j}(\theta)\,F_{j+1}(e^{i\theta})\cdots F_n(e^{i\theta})\,U_0 \succeq 0.
 \]
-Hence $\tr Q_S(\theta)=\sum_{j=1}^n p_{a_j}(\theta)$, which is strictly positive everywhere on $\TT$ whenever $n\ge 1$ and integrates to $2\pi n$ over $[0,2\pi]$. Each scalar factor $b_{a_j}(z)$ is analytic on $\overline{\DD}$ (its pole lies at $1/\overline{a}_j$ strictly outside $\overline{\DD}$ when $a_j\ne 0$, and at $\infty$ when $a_j=0$), so every constructed transfer is regular on $\overline{\DD}$ (in particular on $\TT$) and free of endpoint singularities. Moreover, because every zero $a_j$ lies in $\DD$ while every pole lies strictly outside $\overline{\DD}$ (or at $\infty$), no pole-zero cancellation occurs across factors, ensuring $\degMcM S = \wind(\det S) = n$~\cite{Potapov1955,Alpay2016}.
+Hence $\tr Q_S(\theta)=\sum_{j=1}^n p_{a_j}(\theta)$, which is strictly positive everywhere on $\TT$ whenever $n\ge 1$ and integrates to $2\pi n$ over $[0,2\pi]$. Each scalar factor $b_{a_j}(z)$ is analytic on $\overline{\DD}$ (its pole lies at $1/\overline{a}_j$ strictly outside $\overline{\DD}$ when $a_j\ne 0$, and at $\infty$ when $a_j=0$), so every constructed transfer is regular on $\overline{\DD}$ (in particular on $\TT$) and free of endpoint singularities. By the classical Potapov factorization theorem for square finite rational inner matrices~\cite{Potapov1955}, \cite[Thm.~3.1]{Alpay2016}, the number $n$ of rank-one Blaschke--Potapov factors equals both $\wind(\det S)$ and $\degMcM S$.
 
 \section{A gauge-quotient boundary Pick corollary}
 \label{app:pick}
@@ -637,7 +645,7 @@ For a fixed feasible degree $n\in\{r,\dots,d\}$ with $B>0$, the deterministic co
   \item Identify the $r$ positive principal angles and allocate $n-r$ extra subdivisions to the first positive principal plane ($q_1=1+n-r$, $q_j=1$ for $j\ge 2$).
   \item Subdivide each $\beta_j$ into equal increments $\alpha_{j\ell}=\beta_j/q_j\in(0,\pi/2]$.
   \item Initialize $\delta_{j\ell}=2\alpha_{j\ell}$ and greedily distribute the surplus $A-2B$ across gate capacities $2\pi-4\alpha_{j\ell}$.
-  \item Compute each scalar Blaschke zero $\rho_{j\ell}$ from~\eqref{eq:rho-formula} and each rank-one gate vector $v_{j\ell}$ from~\eqref{eq:gate-t}--\eqref{eq:gate-phi}.
+  \item Compute each scalar Blaschke zero $\rho_{j\ell}$ from~\eqref{eq:rho-formula} and each rank-one gate vector $v_{j\ell}$ from~\eqref{eq:gate-t}--\eqref{eq:gate-phi} (routing $\alpha_{j\ell}=\pi/2$ through Lemma~\ref{lem:gate}'s orthogonal branch $\delta_{j\ell}=\pi, t=1/2, \varphi=0$).
   \item Multiply factors in physical order along each principal plane and evaluate analytic Wigner--Smith derivatives $Q(\theta)$, never finite differences. Integrate regular cases adaptively and use the exact phase antiderivative~\eqref{eq:delta-rho} whenever $\max|\rho_{j\ell}|\ge 0.999$ places a Poisson peak below numerical quadrature resolution.
 \end{enumerate}
 
