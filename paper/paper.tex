@@ -59,7 +59,7 @@ Both faces are attained. Equivalently, for $A\ge 2B$,
 \]
 The upper face is a quantized return cost: the complementary arc must rotate the subspace back, while the full-circle trace action is exactly $2\pi$ times the McMillan degree. Sufficiency is proved constructively by an explicit closed-form compiler of normalized rank-one Blaschke--Potapov gates realizing every interior point and both faces, including rank-deficient and orthogonal cases. When the endpoint subspaces coincide ($B=0$), the attainable action set changes discontinuously to $\{0\}$ for $d=0$ and $[0,2\pi d)$ (upper endpoint open) for $d\ge 1$; the trivial edge case $k=0$ obeys the same $B=0$ law.
 
-We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three pairwise degree-one orthogonal-line routing tasks at cube roots of unity jointly require minimum degree two due to a gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$, witnessed by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the noisy certificate soundness, and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and $5\times 5$ unitary colligation are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.1}).
+We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three mutually orthogonal target lines at cube roots of unity each admit degree-one pairwise interpolants yet jointly require minimum degree two, witnessed both by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$ and gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$ and by an explicit two-factor Blaschke--Potapov realization. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the noisy certificate soundness, and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and exact unitary realizations are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.2}).
 \end{abstract}
 
 \noindent\textbf{Keywords:} rational inner matrix; Wigner--Smith delay; McMillan degree; Blaschke--Potapov product; Grassmannian; passive network; boundary Nevanlinna--Pick interpolation; formal verification.
@@ -148,7 +148,7 @@ For every finite rational inner $S$ regular on $\TT$, $Q(\theta)\succeq 0$ every
   \int_0^{2\pi} \tr Q(\theta)\,d\theta = 2\pi\wind(\det S) = 2\pi\degMcM S,
   \label{eq:full-circle}
 \end{equation}
-which follows directly from a finite rank-one Blaschke--Potapov factorization~\cite{Potapov1955,Alpay2016} (see Appendix~\ref{app:regularity}).
+which follows directly from a finite rank-one Blaschke--Potapov factorization~\cite{Potapov1955,Alpay2016}: each factor has a single zero in $\DD$ and its pole strictly outside $\overline{\DD}$ (or at $\infty$), so no pole-zero cancellation can occur across factors and the factor count equals both $\wind(\det S)$ and $\degMcM S$ (see Appendix~\ref{app:regularity}).
 
 \section{The exact action--memory diamond}
 \label{sec:main}
@@ -194,7 +194,7 @@ Under the hypotheses of Theorem~\ref{thm:diamond}:
 \end{enumerate}
 \end{corollary}
 
-Three structural features stand out. First, both faces in~\eqref{eq:diamond} are closed and attained, including when some or all angles are orthogonal ($\beta_j=\pi/2$). Second, an arbitrarily small positive angle forces at least one unit of memory ($d_{\min}(2\beta)=1$ for every $\beta>0$), whereas at $B=0, A=0$ the degree drops discontinuously to zero. Third, the open upper endpoint in~\eqref{eq:b-zero} is sharp: every nonconstant finite rational inner matrix has strictly positive trace delay at every point of the nonempty complementary arc, so $A=2\pi d$ is unattainable when $B=0$ and $d\ge 1$.
+Three structural features stand out. First, both faces in~\eqref{eq:diamond} are closed and attained, including when some or all angles are orthogonal ($\beta_j=\pi/2$). Second, an arbitrarily small positive angle forces at least one unit of memory (for a single positive principal angle, $r=1$ and $B=\beta>0$, one has $d_{\min}(2\beta)=1$ for every $\beta>0$), whereas at $B=0, A=0$ the degree drops discontinuously to zero. Third, the open upper endpoint in~\eqref{eq:b-zero} is sharp: every nonconstant finite rational inner matrix has strictly positive trace delay at every point of the nonempty complementary arc, so $A=2\pi d$ is unattainable when $B=0$ and $d\ge 1$.
 
 \section{Necessity: the return arc spends the missing action}
 \label{sec:necessity}
@@ -203,7 +203,7 @@ We begin with a self-contained trace version of the positive-generator Grassmann
 
 \begin{lemma}[Positive-generator subspace speed]
 \label{lem:speed}
-Let $U:[a,b]\to U(N)$ be an absolutely continuous unitary path with generator $H(t)=-i U(t)^*\dot{U}(t)\succeq 0$ almost everywhere. Fix a reference $k$-plane $X_0\in\Gr(k,N)$ ($1\le k\le N$) and set $X(t)=U(t)X_0$ for $t\in[a,b]$. If $\beta_1,\dots,\beta_k$ are the canonical angles between the endpoint subspaces $X(a)=U(a)X_0$ and $X(b)=U(b)X_0$, then
+Let $U:[a,b]\to U(N)$ be a piecewise-$C^1$ (more generally, absolutely continuous) unitary path with generator $H(t)=-i U(t)^*\dot{U}(t)\succeq 0$ almost everywhere. Fix a reference $k$-plane $X_0\in\Gr(k,N)$ ($1\le k\le N$) and set $X(t)=U(t)X_0$ for $t\in[a,b]$. If $\beta_1,\dots,\beta_k$ are the canonical angles between the endpoint subspaces $X(a)=U(a)X_0$ and $X(b)=U(b)X_0$, then
 \begin{equation}
   2\sum_{j=1}^k \beta_j \le \int_a^b \tr H(t)\,dt.
   \label{eq:speed}
@@ -223,7 +223,7 @@ By positive semidefiniteness of $H(t)$ (verified in full in Appendix~\ref{app:bl
 \[
   2\|K(t)\|_* \le \tr H_{11}(t) + \tr H_{22}(t) = \tr H(t).
 \]
-By the trace-norm Grassmann geodesic theorem~\cite[Thm.~1]{Qiu2005}, \cite[Thm.~20]{Antezana2014}, the trace-norm length $\int_a^b \|\dot{P}(t)\|_1\,dt$ of any absolutely continuous projector path joining $P(a)$ to $P(b)$ is at least $2\sum_{j=1}^k \beta_j$. Integrating gives~\eqref{eq:speed}.
+By the Grassmann Finsler length theorem for arbitrary unitarily invariant norms~\cite[Thm.~1]{Qiu2005}, \cite[Thm.~20]{Antezana2014}---whose minimal-length lower bound holds for every symmetric gauge function, including the non-strictly-convex trace norm $\|\cdot\|_1$ (strict convexity is needed only for geodesic uniqueness, not for the lower bound), and extends from piecewise-$C^1$ paths to absolutely continuous paths by standard mollification (note that $S(e^{i\theta})$ in Theorem~\ref{thm:diamond} is real-analytic on $\TT$)---the trace-norm length $\int_a^b \|\dot{P}(t)\|_1\,dt$ of any path joining $P(a)$ to $P(b)$ is at least $2\sum_{j=1}^k \beta_j$. Integrating gives~\eqref{eq:speed}.
 \end{proof}
 
 \begin{proof}[Proof of necessity in Theorem~\ref{thm:diamond}]
@@ -277,7 +277,7 @@ which increases strictly and continuously from $0$ to $2\pi$ as $\rho$ ranges ov
   \rho = \frac{\tan(\delta/4)-\tan(\gamma/2)}{\tan(\delta/4)+\tan(\gamma/2)} \in (-1,1).
   \label{eq:rho-formula}
 \end{equation}
-Setting $b(z)=\overline{b_\rho(e^{-i\gamma})}\,b_\rho(e^{-i\theta_c}z)$ normalizes $b(\zeta_0)=1$ and achieves $b(\zeta_1)=e^{i\delta}$ with unwrapped arc integral equal to $\delta$.
+Setting $b(z)=b_\rho(e^{-i\gamma})^{-1}\,b_\rho(e^{-i\theta_c}z)$ (where $b_\rho(e^{-i\gamma})^{-1}=\overline{b_\rho(e^{-i\gamma})}$ since $|b_\rho(e^{-i\gamma})|=1$) normalizes $b(\zeta_0)=1$ and achieves $b(\zeta_1)=e^{i\delta}$ with unwrapped arc integral equal to $\delta$.
 \end{proof}
 
 \begin{lemma}[Exact rank-one line gate]
@@ -374,7 +374,7 @@ For a single orthogonal pair ($\beta_1=\pi/2$, $r=d=1$), the lower and upper fac
 For $\beta=(\pi/3,\pi/6,0)$, we have $B=\pi/2$ and $r=2$. Degree $d=2$ yields $A\in[\pi,3\pi]$; degree $d=3$ yields $A\in[\pi,5\pi]$ (Figure~\ref{fig:diamond-pick}(a)). Adding an internal state never lowers the forward geometric floor $2B$, but enlarges the upper return-compatible action ceiling by exactly $2\pi$.
 
 \paragraph{Topological jump at zero motion.}
-For every $\beta>0$, however small, $d_{\min}(2\beta)=1$, whereas at $\beta=0$ and $A=0$, $d_{\min}(0)=0$ (Figure~\ref{fig:staircase-audit}(a)). Continuous action can vanish along a sequence of nontrivial rotations while integer memory remains strictly at least $1$. Conversely, when $B=0$ and $A\to (2\pi d)^-$, the Blaschke zeros migrate toward the unit circle while the endpoint subspace remains fixed.
+For a single positive principal angle ($r=1$, $B=\beta>0$), one has $d_{\min}(2\beta)=1$ for every $\beta>0$ however small (and in general $d_{\min}(2B)\ge r\ge 1$ whenever $B>0$), whereas at $B=0$ and $A=0$, $d_{\min}(0)=0$ (Figure~\ref{fig:staircase-audit}(a)). Continuous action can vanish along a sequence of nontrivial rotations while integer memory remains strictly at least $1$. Conversely, when $B=0$ and $A\to (2\pi d)^-$, the Blaschke zeros migrate toward the unit circle while the endpoint subspace remains fixed.
 
 \begin{figure}[t]
   \centering
@@ -410,12 +410,12 @@ Suppose $0\le\underline{\beta}_j\le\beta_j$ for all $j=1,\dots,k$ and $A\in[\und
 Because $0\le\underline{\beta}_j\le\beta_j$, we have $0\le\underline{B}\le B$ and $\underline{r}\le r$. If $\underline{B}>0$, then $B>0$, so Theorem~\ref{thm:diamond} implies $d=\degMcM S\ge r\ge\underline{r}$ and $\underline{A}+2\underline{B}\le A+2B\le 2\pi d$, yielding~\eqref{eq:noisy-cert}; similarly $2\underline{B}\le 2B\le A\le\overline{A}$ and $\underline{A}\le A\le 2\pi d - 2B\le 2\pi d - 2\underline{B}$ establish the falsifier. For part~2, if $\underline{A}>0$ then $A>0$, so both branches of Theorem~\ref{thm:diamond} force $A<2\pi d$ (since $2B>0$ when $B>0$, and~\eqref{eq:b-zero} is strict when $B=0$), hence $\underline{A}<2\pi d$ and $d\ge\lfloor\underline{A}/(2\pi)\rfloor+1$.
 \end{proof}
 
-The certificate is deliberately one-sided: it never substitutes point estimates for uncertainty intervals and therefore cannot overstate the required McMillan degree when the stated error bounds hold. Concretely, if estimated endpoint projectors $\hat{P}_0,\hat{P}_1$ (with observed principal angles $\hat{\beta}_1\ge\dots\ge\hat{\beta}_k$) satisfy operator-norm error bars $\|P_{Y_m}-\hat{P}_m\|_{\mathrm{op}}\le\eta_m$ ($m=0,1$), then because the ordered singular values of $P_{Y_0}-P_{Y_1}$ are $\sin\beta_1,\sin\beta_1,\dots,\sin\beta_r,\sin\beta_r$ (padded by zeros), Weyl's singular-value inequality yields $|\sin\beta_j-\sin\hat{\beta}_j|\le \eta_0+\eta_1$, so $\underline{\beta}_j=\arcsin\bigl(\max(0,\sin\hat{\beta}_j-\eta_0-\eta_1)\bigr)$ furnishes valid nonnegative lower bounds $0\le\underline{\beta}_j\le\beta_j$ directly~\cite{Eriksson2026Delay}.
+The certificate is deliberately one-sided: it never substitutes point estimates for uncertainty intervals and therefore cannot overstate the required McMillan degree when the stated error bounds hold. Concretely, suppose an experiment supplies estimated \emph{rank-$k$ orthogonal projectors} $\hat{P}_0,\hat{P}_1$ (with canonical angles $\hat{\beta}_1\ge\dots\ge\hat{\beta}_k$) satisfying operator-norm error bounds $\|P_{Y_m}-\hat{P}_m\|_{\mathrm{op}}\le\eta_m$ ($m=0,1$). By the CS decomposition of two rank-$k$ orthogonal projectors, the ordered singular values of $P_{Y_0}-P_{Y_1}$ satisfy $\sigma_{2j-1}(P_{Y_0}-P_{Y_1})=\sigma_{2j}(P_{Y_0}-P_{Y_1})=\sin\beta_j$ for $1\le j\le m_{\mathrm{eff}}=\min(k,N-k)$ (while $\beta_j=0$ identically for $j>m_{\mathrm{eff}}$), and likewise for $\hat{P}_0-\hat{P}_1$. Weyl's singular-value inequality at index $2j-1$ therefore yields $|\sin\beta_j-\sin\hat{\beta}_j|\le \|(P_{Y_0}-\hat{P}_0)-(P_{Y_1}-\hat{P}_1)\|_{\mathrm{op}}\le \eta_0+\eta_1$, so $\underline{\beta}_j=\arcsin\bigl(\max(0,\sin\hat{\beta}_j-\eta_0-\eta_1)\bigr)$ (for $1\le j\le m_{\mathrm{eff}}$, and $\underline{\beta}_j=0$ for $j>m_{\mathrm{eff}}$) furnishes valid nonnegative lower bounds $0\le\underline{\beta}_j\le\beta_j$ directly~\cite{Eriksson2026Delay}.
 
-\section{Beyond two nodes: a cyclic memory invisible pairwise}
+\section{Beyond two nodes: a three-node degree separation}
 \label{sec:three-node}
 
-Theorem~\ref{thm:diamond} completely resolves one arc with two endpoint subspaces. It does \emph{not} imply that pairwise two-node costs determine multi-frequency realizability. The exact classical object for $L$ distinct boundary nodes $\zeta_1,\dots,\zeta_L\in\TT$ is a gauge-quotiented tangential boundary Pick completion.
+Theorem~\ref{thm:diamond} completely resolves one arc with two endpoint subspaces. It does \emph{not} imply that the maximum over individual two-node subproblems determines multi-frequency realizability. The exact classical object for $L$ distinct boundary nodes $\zeta_1,\dots,\zeta_L\in\TT$ is a gauge-quotiented tangential boundary Pick completion.
 
 Fix an isometric input frame $X\in\CC^{N\times k}$, distinct nodes $\zeta_1,\dots,\zeta_L\in\TT$, isometric target frames $Y_1,\dots,Y_L\in\CC^{N\times k}$, and unitary frame gauges $V_1,\dots,V_L\in U(k)$. Put $W_i=Y_i V_i$ and prescribe the off-diagonal Pick blocks
 \begin{equation}
@@ -451,11 +451,18 @@ On the other hand, if a positive semidefinite rank-$1$ completion existed, it wo
 which has purely imaginary phase $\arg(a^3)=\pi/2$ and nonzero imaginary part $1/(3\sqrt{3})$. Hence no rank-$1$ positive semidefinite completion exists, so by Proposition~\ref{prop:pick-quotient} the joint minimum degree is exactly $2$. For any two-node subset $\{i,j\}$, choosing diagonal entries $P_{ii}=P_{jj}=|P_{ij}|=1/\sqrt{3}$ (or $P_{ii}=1, P_{jj}=1/3$) gives a positive semidefinite rank-$1$ completion, so every pairwise minimum degree is $1$.
 \end{proof}
 
-Proposition~\ref{prop:three-node} exhibits the strict global separation
+Proposition~\ref{prop:three-node} exhibits the strict separation between joint realizability and the maximum over individual two-node subproblems,
 \[
   d_{\min}^{(3\text{ nodes})} = 2 > \max_{i\ne j} d_{\min}^{(i,j)} = 1,
 \]
-driven by a gauge-invariant cycle phase that is completely invisible to pairwise principal angles.
+and admits an elementary explicit degree-$2$ realization. Setting $F_3=\frac{1}{\sqrt{3}}\begin{psmallmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{psmallmatrix}$, $u_1=\frac{1}{\sqrt{2}}(0,1,1)^T$, and choosing any constant unitary $U_0\in U(3)$ with $U_0 x=e_0$, the two-factor Blaschke--Potapov transfer
+\begin{equation}
+  S(z) = F_3^*\,\bigl(I_3+(z-1)e_2 e_2^*\bigr)\,\bigl(I_3+(z-1)u_1 u_1^*\bigr)\,F_3 U_0
+  \label{eq:prop9-explicit}
+\end{equation}
+is finite rational inner with $\det S(z)=z^2\det U_0$ ($\degMcM S = 2$) and satisfies $S(z)x = \frac{1}{3}(1+z+z^2,\;1+\omega^2 z+\omega z^2,\;1+\omega z+\omega^2 z^2)^T$, whence $S(\omega^m)x = e_m$ for $m=0,1,2$ directly.
+
+We emphasize two complementary viewpoints on why $d_{\min}^{(3\text{ nodes})}=2$ here. Algebraically, the gauge-invariant Pick cycle product $P_{01}P_{12}P_{20}=i/(3\sqrt{3})$ has phase $\pi/2$, which directly obstructs any rank-$1$ positive semidefinite completion and yields the noise-tolerant witness~\eqref{eq:robust-cycle} below. Geometrically, although each \emph{individual} pair has $d_{\min}^{(i,j)}=1$, summing the three pairwise Grassmann arc lower bounds of Lemma~\ref{lem:speed} across the three arcs partitioning $\TT$ also yields $2\pi\degMcM S \ge 2(\pi/2+\pi/2+\pi/2)=3\pi>2\pi$ (forcing $\degMcM S\ge 2$), and any degree-$1$ transfer maps $x$ into an at-most-$2$-dimensional subspace $\spann\{U_0 x,v\}$, which cannot contain three linearly independent target lines. Thus Proposition~\ref{prop:three-node} separates joint degree from the maximum of individual pairwise degrees, while illustrating how the Pick cycle phase captures the obstruction algebraically from off-diagonal boundary data alone.
 
 \paragraph{A robust cycle witness.}
 Suppose three measured scalar cross-entries $\hat{p}_1,\hat{p}_2,\hat{p}_3$ satisfy $|p_j-\hat{p}_j|\le\varepsilon$ with $M=\max_j|\hat{p}_j|$. Telescoping the product difference yields
@@ -472,7 +479,7 @@ certifies $\operatorname{Im}(p_1 p_2 p_3)\ne 0$ and therefore excludes any rank-
 \section{Formal machine verification and reproducible audit}
 \label{sec:verification}
 
-The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.1}):
+The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.2}):
 
 \begin{enumerate}
   \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} (\path{lean/ActionMemoryDiamond/}, compiled under \texttt{lean -DwarningAsError=true} with $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{native\_decide}, and $0$ custom axioms verified by \path{AuditAxioms.lean}):
@@ -507,7 +514,7 @@ The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~
     Noisy cycle witness ($\varepsilon=0.015$): rank-$2$ cert.\ / rank-$1$ false pos. & $1{,}024/1{,}024$ \;|\; $0/1{,}024$ & $1{,}024$ \;|\; $0$ \\
     \bottomrule
   \end{tabularx}
-  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.1}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
+  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.2}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
   \label{tab:numerics}
 \end{table}
 
@@ -523,13 +530,13 @@ The main claims are directly falsifiable within the stated class. A square finit
 
 Continuous Wigner--Smith trace action and discrete McMillan memory form a single exact resource region. For every nontrivial subspace transfer ($B>0$), the forward and complementary return arcs each pay the same Grassmann trace cost $2B$ out of the quantized winding budget $2\pi d$, and normalized rank-one Blaschke--Potapov gates compile every boundary and interior point in closed form. When the endpoint subspaces coincide ($B=0$), the region jumps discontinuously to $\{0\}$ at $d=0$ and $[0,2\pi d)$ at $d\ge 1$.
 
-Proposition~\ref{prop:three-node} marks the sharp boundary of the two-point theory: pairwise angles detect support motion, whereas a multi-node cyclic Pick phase can demand extra hidden memory invisible to every pair. Characterizing which multi-node cycle holonomies raise the minimum positive-completion rank for matrix-valued subspace data remains an open direction beyond classical tangential boundary interpolation.
+Proposition~\ref{prop:three-node} marks the boundary of the two-point theory: individual pairwise two-node bounds do not determine joint multi-node realizability, and the three-node Pick cycle phase provides a direct algebraic and noise-tolerant obstruction to degree-$1$ completion. Characterizing which multi-node cycle holonomies raise the minimum positive-completion rank beyond arc-sum Grassmann bounds for general matrix-valued subspace data remains an open direction beyond classical tangential boundary interpolation.
 
 \section*{Data and code availability}
 All \LaTeX{} sources, standalone Lean~4.36.0 formal proofs, AST-audited zero-float SymPy verifiers, numerical campaign scripts, vector figures, and \texttt{pytest -W error} tests are publicly archived under the MIT license at
 \begin{center}
   \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2}\\
-  (release tag \texttt{v1.0.1})
+  (release tag \texttt{v1.0.2})
 \end{center}
 with canonical AIRR.SCIENCE record at\\
 \url{https://airr.science/papers/ARR-2026-1CYF5ZA33T9A2AD6/}.
@@ -580,7 +587,7 @@ whose full-circle integral is $\int_0^{2\pi} p_a(\theta)\,d\theta = 2\pi$. A ran
 \[
   Q_S(\theta) = \sum_{j=1}^n U_0^*\,F_n(e^{i\theta})^*\cdots F_{j+1}(e^{i\theta})^*\,Q_{F_j}(\theta)\,F_{j+1}(e^{i\theta})\cdots F_n(e^{i\theta})\,U_0 \succeq 0.
 \]
-Hence $\tr Q_S(\theta)=\sum_{j=1}^n p_{a_j}(\theta)$, which is strictly positive everywhere on $\TT$ whenever $n\ge 1$ and integrates to $2\pi n$ over $[0,2\pi]$. Each scalar factor $b_{a_j}(z)$ is analytic on $\overline{\DD}$ (its pole lies at $1/\overline{a}_j$ strictly outside $\overline{\DD}$ when $a_j\ne 0$, and at $\infty$ when $a_j=0$), so every constructed transfer is regular on $\overline{\DD}$ (in particular on $\TT$) and free of endpoint singularities.
+Hence $\tr Q_S(\theta)=\sum_{j=1}^n p_{a_j}(\theta)$, which is strictly positive everywhere on $\TT$ whenever $n\ge 1$ and integrates to $2\pi n$ over $[0,2\pi]$. Each scalar factor $b_{a_j}(z)$ is analytic on $\overline{\DD}$ (its pole lies at $1/\overline{a}_j$ strictly outside $\overline{\DD}$ when $a_j\ne 0$, and at $\infty$ when $a_j=0$), so every constructed transfer is regular on $\overline{\DD}$ (in particular on $\TT$) and free of endpoint singularities. Moreover, because every zero $a_j$ lies in $\DD$ while every pole lies strictly outside $\overline{\DD}$ (or at $\infty$), no pole-zero cancellation occurs across factors, ensuring $\degMcM S = \wind(\det S) = n$~\cite{Potapov1955,Alpay2016}.
 
 \section{A gauge-quotient boundary Pick corollary}
 \label{app:pick}
@@ -600,7 +607,7 @@ where the Hermitian diagonal blocks $P_{ii}\in\CC^{k\times k}$ are free.
 \begin{proof}
 This is a gauge-quotient formulation of classical matrix tangential boundary interpolation~\cite{Bolotnikov2006}. Feasible completions exist by adding sufficiently large positive diagonal blocks, and the minimum rank in~\eqref{eq:pick-min-rank} is attained in $\{0,\dots,Lk\}$.
 
-\emph{Necessity.} Suppose $S$ is a finite rational inner matrix of McMillan degree $n$, regular on $\TT$, with $S(\zeta_i)\ran X=\ran Y_i$. Then $S(\zeta_i)X=Y_i V_i = W_i$ for unique unitary gauges $V_i\in U(k)$. Take a minimal conservative realization $S(z)=D+zC(I_n-zA)^{-1}B$ on state space $\CC^n$~\cite{Gough2015,Bolotnikov2006}; minimality and regularity on $\TT$ imply that $A$ has no eigenvalues on $\TT$, so $F(z)=(I_n-zA)^{-1}BX\in\CC^{n\times k}$ is analytic on $\overline{\DD}$. By the standard realization identity for lossless rational transfers~\cite[Thms.~4.7 and~5.1]{Bolotnikov2006}, the compressed de Branges--Rovnyak kernel factors for all $z,w\in\overline{\DD}$ ($z\ne w$ on $\TT$) as
+\emph{Necessity.} Suppose $S$ is a finite rational inner matrix of McMillan degree $n$, regular on $\TT$, with $S(\zeta_i)\ran X=\ran Y_i$. Then $S(\zeta_i)X=Y_i V_i = W_i$ for unique unitary gauges $V_i\in U(k)$. By the discrete-time lossless bounded-real (Kalman--Yakubovich--Popov) lemma~\cite{Gough2015,Alpay2016}, after a state-space similarity $S$ admits a minimal \emph{unitary} (conservative) realization $S(z)=D+zC(I_n-zA)^{-1}B$ on $\CC^n$ in the standard Euclidean inner product; minimality and regularity on $\TT$ imply that $A$ has no eigenvalues on $\TT$, so $F(z)=(I_n-zA)^{-1}BX\in\CC^{n\times k}$ is analytic on $\overline{\DD}$. By the standard realization identity for lossless rational transfers~\cite[Thms.~4.7 and~5.1]{Bolotnikov2006}, the compressed de Branges--Rovnyak kernel factors for all $z,w\in\overline{\DD}$ ($z\ne w$ on $\TT$) as
 \[
   K_S(z,w) = X^*\,\frac{I_N - S(z)^* S(w)}{1 - \overline{z}w}\,X = F(z)^* F(w),
 \]
@@ -614,7 +621,12 @@ extending continuously to the diagonal $z=w=\zeta_i=e^{i\theta_i}\in\TT$ as the 
   \qquad (i=1,\dots,L,\; u\in\CC^k).
   \label{eq:lurking}
 \end{equation}
-Hence the linear correspondence mapping the left vectors to the right vectors is a well-defined isometry between subspaces of $\CC^s\oplus\CC^N$, which extends to a unitary colligation $\begin{pmatrix} A & B \\ C & D \end{pmatrix}\in U(s+N)$. Any unit-circle eigenspace of the contraction $A$ is reducing for the unitary colligation and therefore decoupled from $B$ and $C$; compressing onto its orthogonal complement preserves the transfer function $S(z)=D+zC(I-zA)^{-1}B$, ensures regularity on $\TT$, interpolates $S(\zeta_i)X=W_i$ at every node, and yields $\degMcM S \le s$. Combining necessity and sufficiency proves~\eqref{eq:pick-min-rank}.
+Hence the linear correspondence mapping the left vectors to the right vectors is a well-defined isometry between subspaces of $\CC^s\oplus\CC^N$, which extends to a unitary colligation $\begin{pmatrix} A & B \\ C & D \end{pmatrix}\in U(s+N)$ satisfying
+\begin{equation}
+  A(\zeta_i F_i u) + B(Xu) = F_i u, \qquad C(\zeta_i F_i u) + D(Xu) = W_i u.
+  \label{eq:lurking-eqs}
+\end{equation}
+Let $E\subset\CC^s$ be the span of all eigenvectors of the contraction $A$ with unimodular eigenvalues. If $Av=\lambda v$ with $|\lambda|=1$, then unitarity of the colligation ($A^*A+C^*C=I_s$ and $AA^*+BB^*=I_s$) gives $\|Cv\|^2=\|v\|^2-\|Av\|^2=0$, hence $Cv=0$; likewise $A^*v=\overline{\lambda}v$ gives $\|B^*v\|^2=\|v\|^2-\|A^*v\|^2=0$, hence $B^*v=0$. Thus $E$ reduces $A$, $E\subset\ker C$, and $\ran B\subset E^\perp$. Let $(A_0,B_0,C_0,D)$ be the compression of the colligation to $E^\perp$ (dimension $s_0\le s$), which is unitary with $\spec(A_0)\subset\DD$, so its transfer $S_0(z)=D+zC_0(I_{s_0}-zA_0)^{-1}B_0$ is finite rational inner, regular on $\TT$, and satisfies $\degMcM S_0\le s_0\le s$. Projecting~\eqref{eq:lurking-eqs} onto $E^\perp$ (using $A E\subset E$, $A E^\perp\subset E^\perp$, $\ran B\subset E^\perp$, and $E\subset\ker C$) yields $(I_{s_0}-\zeta_i A_0)P_{E^\perp}F_i u = B_0 X u$ and $\zeta_i C_0 P_{E^\perp} F_i u + D X u = W_i u$; inverting the nonsingular matrix $I_{s_0}-\zeta_i A_0$ gives $S_0(\zeta_i) X u = W_i u$ for every $i=1,\dots,L$ and $u\in\CC^k$, even if $A$ initially had an eigenvalue at $\overline{\zeta}_i$. Combining necessity and sufficiency proves~\eqref{eq:pick-min-rank}.
 \end{proof}
 
 \section{Compiler and verification contract}

@@ -479,12 +479,31 @@ def verify_proposition_9_1_pick_and_colligation() -> dict[str, object]:
     P_pair = sp.Matrix([[1, a], [ac, sp.Rational(1, 3)]])
     assert sp.simplify(P_pair.det()) == 0 and sp.simplify(P_pair.trace()) == sp.Rational(4, 3)
 
+    # Verify the explicit 2-factor Blaschke-Potapov realization printed in Eq. (prop9-explicit):
+    # S_bp(z) = F3^* (I + (z-1) e2 e2^*) (I + (z-1) u1 u1^*) F3, u1 = (0, 1, 1)^T / sqrt(2)
+    z_sym = sp.Symbol("z")
+    F3 = sp.Matrix([[1, 1, 1], [1, omega, omega**2], [1, omega**2, omega]]) / sp.sqrt(3)
+    e2 = sp.Matrix([0, 0, 1])
+    u1 = sp.Matrix([0, 1, 1]) / sp.sqrt(2)
+    S_bp = sp.simplify(
+        F3.H
+        * (sp.eye(3) + (z_sym - 1) * (e2 * e2.H))
+        * (sp.eye(3) + (z_sym - 1) * (u1 * u1.H))
+        * F3
+    )
+    assert sp.simplify(S_bp.det() - z_sym**2) == 0
+    for m in range(3):
+        S_bp_m = S_bp.subs(z_sym, nodes[m]).applyfunc(lambda e: sp.simplify(sp.expand_complex(e)))
+        assert (S_bp_m.H * S_bp_m - sp.eye(3)).applyfunc(lambda e: sp.simplify(sp.expand_complex(e))) == sp.zeros(3)
+        assert (S_bp_m * x_in - W_cols[m]).applyfunc(lambda e: sp.simplify(sp.expand_complex(e))) == sp.zeros(3, 1)
+
     return {
         "charpoly": str(charpoly),
         "cycle_product": str(cycle),
         "colligation_unitary_5x5": True,
         "state_matrix_strictly_stable": True,
         "boundary_interpolation_exact_3_nodes": True,
+        "explicit_two_factor_bp_exact": True,
         "pairwise_rank_1_feasible": True,
     }
 
