@@ -59,7 +59,7 @@ Both faces are attained. Equivalently, for $A\ge 2B$,
 \]
 The upper face is a quantized return cost: the complementary arc must rotate the subspace back, while the full-circle trace action is exactly $2\pi$ times the McMillan degree. Sufficiency is proved constructively by an explicit closed-form compiler of normalized rank-one Blaschke--Potapov gates realizing every interior point and both faces, including rank-deficient and orthogonal cases. When the endpoint subspaces coincide ($B=0$), the attainable action set changes discontinuously to $\{0\}$ for $d=0$ and $[0,2\pi d)$ (upper endpoint open) for $d\ge 1$; the trivial edge case $k=0$ obeys the same $B=0$ law.
 
-We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three pairwise degree-one orthogonal-line routing tasks at cube roots of unity jointly require minimum degree two due to a gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$, witnessed by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$. All algebraic diamond theorems, the greedy Minkowski-sum compiler, the Potapov rank induction, the noisy certificates, and the exact $3$-node Pick obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), complemented by an AST-audited zero-float symbolic SymPy verifier and an independent numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.0}).
+We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three pairwise degree-one orthogonal-line routing tasks at cube roots of unity jointly require minimum degree two due to a gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$, witnessed by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the noisy certificate soundness, and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and $5\times 5$ unitary colligation are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.1}).
 \end{abstract}
 
 \noindent\textbf{Keywords:} rational inner matrix; Wigner--Smith delay; McMillan degree; Blaschke--Potapov product; Grassmannian; passive network; boundary Nevanlinna--Pick interpolation; formal verification.
@@ -127,7 +127,7 @@ Theorem~\ref{thm:diamond} applies strictly to square ($N\times N$, $N\ge 1$) fin
 \section{Setup and notation}
 \label{sec:setup}
 
-Let $N\ge 1$ be an integer, let $I=[\theta_0,\theta_1]\subset\RR$ be a proper positively oriented arc satisfying $0<\theta_1-\theta_0<2\pi$, write $\zeta_0=e^{i\theta_0}$ and $\zeta_1=e^{i\theta_1}$, and let $d\in\NN_0=\{0,1,2,\dots\}$ be a degree budget. Let $S$ be an $N\times N$ finite rational inner matrix function, i.e., a rational matrix function analytic on the closed unit disk $\overline{\DD}$ (in particular regular on $\TT$) with $S(z)^*S(z)=I_N$ for all $z\in\TT$. Its McMillan degree is denoted $n=\degMcM S\in\NN_0$.
+Let $N\ge 1$ be an integer, let $I=[\theta_0,\theta_1]\subset\RR$ be a proper positively oriented arc satisfying $0<\theta_1-\theta_0<2\pi$, write $\zeta_0=e^{i\theta_0}$ and $\zeta_1=e^{i\theta_1}$, and let $d\in\NN_0=\{0,1,2,\dots\}$ be a degree budget. Let $S$ be an $N\times N$ finite rational inner matrix function, i.e., a rational matrix function analytic on the closed unit disk $\overline{\DD}$ with $S(z)^*S(z)=I_N$ for all $z\in\TT$. (By boundedness on $\DD$, every rational inner matrix function is automatically analytic on $\overline{\DD}$ and hence regular on $\TT$; we retain the phrase ``regular on $\TT$'' only to keep boundary evaluation and smoothness of $Q(\theta)$ explicit.) Its McMillan degree is denoted $n=\degMcM S\in\NN_0$.
 
 Fix a subspace dimension $k$ with $1\le k\le N$ (the trivial edge case $k=0$ is recorded explicitly in Theorem~\ref{thm:diamond} and Section~\ref{sec:sufficiency}). Fix $X\in\Gr(k,N)$ and set $Y_0=S(\zeta_0)X$ and $Y_1=S(\zeta_1)X$. Let
 \[
@@ -166,7 +166,7 @@ Let $N\ge 1$, let $I=[\theta_0,\theta_1]$ be a proper arc ($0<\theta_1-\theta_0<
     d \ge r \qquad \text{and} \qquad 2B \le A \le 2\pi d - 2B.
     \label{eq:diamond}
   \end{equation}
-  Left multiplication by a constant unitary $U_0\in U(N)$ replaces the initial image $X$ by an arbitrary prescribed $Y_0=U_0 X\in\Gr(k,N)$ without changing $\degMcM S$ or $Q(\theta)$.
+  To realize an arbitrary pair of endpoint $k$-planes $(Y_0,Y_1)$ (with canonical angles $\beta_j$), choose any constant unitary $U_0\in U(N)$ satisfying $U_0 X=Y_0$, apply the statement above to the pair $(X,\,U_0^* Y_1)$ (which has the same canonical angles $\beta_j$), and left-multiply the resulting transfer by $U_0$; this leaves $\degMcM S$ and $Q(\theta)$ unchanged while achieving $S(\zeta_0)X=Y_0$ and $S(\zeta_1)X=Y_1$.
   \item If $B=0$ (i.e., $Y=X$), the exact attainable set of $(A,d)$ is
   \begin{equation}
     (d\ge 0 \;\text{and}\; A = 0) \qquad \text{or} \qquad (d\ge 1 \;\text{and}\; 0 < A < 2\pi d).
@@ -203,7 +203,7 @@ We begin with a self-contained trace version of the positive-generator Grassmann
 
 \begin{lemma}[Positive-generator subspace speed]
 \label{lem:speed}
-Let $U:[a,b]\to U(N)$ be an absolutely continuous unitary path with generator $H(t)=-i U(t)^*\dot{U}(t)\succeq 0$ almost everywhere, and set $X(t)=U(t)X(a)$ for a fixed $k$-plane $X(a)\in\Gr(k,N)$ ($1\le k\le N$). If the canonical angles between $X(a)$ and $X(b)$ are $\beta_1,\dots,\beta_k$, then
+Let $U:[a,b]\to U(N)$ be an absolutely continuous unitary path with generator $H(t)=-i U(t)^*\dot{U}(t)\succeq 0$ almost everywhere. Fix a reference $k$-plane $X_0\in\Gr(k,N)$ ($1\le k\le N$) and set $X(t)=U(t)X_0$ for $t\in[a,b]$. If $\beta_1,\dots,\beta_k$ are the canonical angles between the endpoint subspaces $X(a)=U(a)X_0$ and $X(b)=U(b)X_0$, then
 \begin{equation}
   2\sum_{j=1}^k \beta_j \le \int_a^b \tr H(t)\,dt.
   \label{eq:speed}
@@ -211,7 +211,7 @@ Let $U:[a,b]\to U(N)$ be an absolutely continuous unitary path with generator $H
 \end{lemma}
 
 \begin{proof}
-Let $P_0$ be the orthogonal projector onto $X(a)$ and set $P(t)=U(t)P_0 U(t)^*$. Differentiating yields $\dot{P}(t)=i U(t)[H(t),P_0]U(t)^*$. Write $H(t)$ in block form relative to the fixed decomposition $P_0\oplus (I-P_0)$ as
+Let $P_0$ be the orthogonal projector onto $X_0$ and set $P(t)=U(t)P_0 U(t)^*$, which is the orthogonal projector onto $X(t)=U(t)X_0$. Differentiating yields $\dot{P}(t)=i U(t)[H(t),P_0]U(t)^*$. Write $H(t)$ in block form relative to the fixed decomposition $P_0\oplus (I-P_0)$ as
 \[
   H(t) = \begin{pmatrix} H_{11}(t) & K(t) \\ K(t)^* & H_{22}(t) \end{pmatrix} \succeq 0
 \]
@@ -229,7 +229,7 @@ By the trace-norm Grassmann geodesic theorem~\cite[Thm.~1]{Qiu2005}, \cite[Thm.~
 \begin{proof}[Proof of necessity in Theorem~\ref{thm:diamond}]
 Let $S$ be an $N\times N$ finite rational inner matrix regular on $\TT$ of McMillan degree $n=\degMcM S\le d$, satisfying $S(\zeta_0)X=X$, $S(\zeta_1)X=Y$, and $A_I(S)=A$.
 
-\emph{Case $B>0$.} Applying Lemma~\ref{lem:speed} to $U(\theta)=S(e^{i\theta})$ on $I=[\theta_0,\theta_1]$ immediately gives $A\ge 2B$. On the complementary positively oriented arc $I^c=[\theta_1,\theta_0+2\pi]$, the same smooth unitary path returns $S(\zeta_1)X=Y$ to $S(\zeta_0)X=X$, which has the same canonical angles $\beta_1,\dots,\beta_k$. By~\eqref{eq:full-circle}, its arc action on $I^c$ is $2\pi n - A$. Applying Lemma~\ref{lem:speed} on $I^c$ gives
+\emph{Case $B>0$.} Applying Lemma~\ref{lem:speed} to $U(\theta)=S(e^{i\theta})$ with reference subspace $X_0=X$ on $I=[\theta_0,\theta_1]$ (endpoints $X(\theta_0)=S(\zeta_0)X=X$ and $X(\theta_1)=S(\zeta_1)X=Y$) immediately gives $A\ge 2B$. On the complementary positively oriented arc $I^c=[\theta_1,\theta_0+2\pi]$, applying Lemma~\ref{lem:speed} to the same path $U(\theta)=S(e^{i\theta})$ with the same reference subspace $X_0=X$ connects $X(\theta_1)=S(\zeta_1)X=Y$ back to $X(\theta_0+2\pi)=S(\zeta_0)X=X$, which has the same canonical angles $\beta_1,\dots,\beta_k$. By~\eqref{eq:full-circle}, its arc action on $I^c$ is $2\pi n - A$. Hence Lemma~\ref{lem:speed} on $I^c$ gives
 \begin{equation}
   2\pi n - A \ge 2B.
   \label{eq:return-arc}
@@ -410,7 +410,7 @@ Suppose $0\le\underline{\beta}_j\le\beta_j$ for all $j=1,\dots,k$ and $A\in[\und
 Because $0\le\underline{\beta}_j\le\beta_j$, we have $0\le\underline{B}\le B$ and $\underline{r}\le r$. If $\underline{B}>0$, then $B>0$, so Theorem~\ref{thm:diamond} implies $d=\degMcM S\ge r\ge\underline{r}$ and $\underline{A}+2\underline{B}\le A+2B\le 2\pi d$, yielding~\eqref{eq:noisy-cert}; similarly $2\underline{B}\le 2B\le A\le\overline{A}$ and $\underline{A}\le A\le 2\pi d - 2B\le 2\pi d - 2\underline{B}$ establish the falsifier. For part~2, if $\underline{A}>0$ then $A>0$, so both branches of Theorem~\ref{thm:diamond} force $A<2\pi d$ (since $2B>0$ when $B>0$, and~\eqref{eq:b-zero} is strict when $B=0$), hence $\underline{A}<2\pi d$ and $d\ge\lfloor\underline{A}/(2\pi)\rfloor+1$.
 \end{proof}
 
-The certificate is deliberately one-sided: it never substitutes point estimates for uncertainty intervals and therefore cannot overstate the required McMillan degree when the stated error bounds hold. Standard projector perturbation inequalities convert operator-norm error bars into valid lower bounds $\underline{\beta}_j\ge 0$~\cite{Eriksson2026Delay}.
+The certificate is deliberately one-sided: it never substitutes point estimates for uncertainty intervals and therefore cannot overstate the required McMillan degree when the stated error bounds hold. Concretely, if estimated endpoint projectors $\hat{P}_0,\hat{P}_1$ (with observed principal angles $\hat{\beta}_1\ge\dots\ge\hat{\beta}_k$) satisfy operator-norm error bars $\|P_{Y_m}-\hat{P}_m\|_{\mathrm{op}}\le\eta_m$ ($m=0,1$), then because the ordered singular values of $P_{Y_0}-P_{Y_1}$ are $\sin\beta_1,\sin\beta_1,\dots,\sin\beta_r,\sin\beta_r$ (padded by zeros), Weyl's singular-value inequality yields $|\sin\beta_j-\sin\hat{\beta}_j|\le \eta_0+\eta_1$, so $\underline{\beta}_j=\arcsin\bigl(\max(0,\sin\hat{\beta}_j-\eta_0-\eta_1)\bigr)$ furnishes valid nonnegative lower bounds $0\le\underline{\beta}_j\le\beta_j$ directly~\cite{Eriksson2026Delay}.
 
 \section{Beyond two nodes: a cyclic memory invisible pairwise}
 \label{sec:three-node}
@@ -426,7 +426,7 @@ leaving the Hermitian diagonal blocks $P_{ii}\in\CC^{k\times k}$ free. By classi
 
 \begin{proposition}[Three-node cyclic memory]
 \label{prop:three-node}
-Let $N=3$, $k=1$, $\omega=e^{2\pi i/3}$, and consider the three boundary nodes $\zeta_0=1$, $\zeta_1=\omega$, $\zeta_2=\omega^2$ with three mutually orthogonal target lines $\CC e_0, \CC e_1, \CC e_2\subset\CC^3$. Every two-node subproblem has minimum McMillan degree $1$, whereas the joint three-node problem has minimum McMillan degree $2$.
+Let $N=3$, $k=1$, fix any unit input vector $x\in\CC^3$ (spanning the input line $X=\CC x$), set $\omega=e^{2\pi i/3}$, and consider the three boundary nodes $\zeta_0=1$, $\zeta_1=\omega$, $\zeta_2=\omega^2$ with three mutually orthogonal target lines $\CC e_0, \CC e_1, \CC e_2\subset\CC^3$. Every two-node subproblem has minimum McMillan degree $1$, whereas the joint three-node problem has minimum McMillan degree $2$.
 \end{proposition}
 
 \begin{proof}
@@ -458,7 +458,7 @@ Proposition~\ref{prop:three-node} exhibits the strict global separation
 driven by a gauge-invariant cycle phase that is completely invisible to pairwise principal angles.
 
 \paragraph{A robust cycle witness.}
-For orthogonal-line data (or fixed phase-calibrated tangential frames), suppose three measured scalar cross-entries $\hat{p}_1,\hat{p}_2,\hat{p}_3$ satisfy $|p_j-\hat{p}_j|\le\varepsilon$ with $M=\max_j|\hat{p}_j|$. Telescoping the product difference yields
+Suppose three measured scalar cross-entries $\hat{p}_1,\hat{p}_2,\hat{p}_3$ satisfy $|p_j-\hat{p}_j|\le\varepsilon$ with $M=\max_j|\hat{p}_j|$. Telescoping the product difference yields
 \[
   \left|\prod_{j=1}^3 p_j - \prod_{j=1}^3 \hat{p}_j\right| \le 3\varepsilon(M+\varepsilon)^2.
 \]
@@ -467,12 +467,12 @@ Consequently,
   \left|\operatorname{Im}\!\left(\prod_{j=1}^3 \hat{p}_j\right)\right| > 3\varepsilon(M+\varepsilon)^2
   \label{eq:robust-cycle}
 \end{equation}
-certifies $\operatorname{Im}(p_1 p_2 p_3)\ne 0$ and therefore minimum degree at least $2$, without selecting diagonal blocks or solving any rank-minimization problem.
+certifies $\operatorname{Im}(p_1 p_2 p_3)\ne 0$ and therefore excludes any rank-$1$ positive semidefinite completion without selecting diagonal blocks or solving a rank minimization. For mutually orthogonal target lines ($W_i^* W_j=0$ for $i\ne j$), the cross-entries $p_j$ are strictly gauge-independent, so~\eqref{eq:robust-cycle} certifies subspace minimum degree at least $2$ uniformly over all frame gauges $V_i\in U(1)$. For general non-orthogonal tangential data with fixed phase-calibrated frames $W_i$, \eqref{eq:robust-cycle} certifies minimum degree at least $2$ for that fixed-frame interpolation problem (without minimizing over free frame gauges $V_i$).
 
 \section{Formal machine verification and reproducible audit}
 \label{sec:verification}
 
-The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.0}):
+The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.1}):
 
 \begin{enumerate}
   \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} (\path{lean/ActionMemoryDiamond/}, compiled under \texttt{lean -DwarningAsError=true} with $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{native\_decide}, and $0$ custom axioms verified by \path{AuditAxioms.lean}):
@@ -507,7 +507,7 @@ The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~
     Noisy cycle witness ($\varepsilon=0.015$): rank-$2$ cert.\ / rank-$1$ false pos. & $1{,}024/1{,}024$ \;|\; $0/1{,}024$ & $1{,}024$ \;|\; $0$ \\
     \bottomrule
   \end{tabularx}
-  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.0}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
+  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.1}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
   \label{tab:numerics}
 \end{table}
 
@@ -529,7 +529,7 @@ Proposition~\ref{prop:three-node} marks the sharp boundary of the two-point theo
 All \LaTeX{} sources, standalone Lean~4.36.0 formal proofs, AST-audited zero-float SymPy verifiers, numerical campaign scripts, vector figures, and \texttt{pytest -W error} tests are publicly archived under the MIT license at
 \begin{center}
   \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2}\\
-  (release tag \texttt{v1.0.0})
+  (release tag \texttt{v1.0.1})
 \end{center}
 with canonical AIRR.SCIENCE record at\\
 \url{https://airr.science/papers/ARR-2026-1CYF5ZA33T9A2AD6/}.
@@ -580,7 +580,7 @@ whose full-circle integral is $\int_0^{2\pi} p_a(\theta)\,d\theta = 2\pi$. A ran
 \[
   Q_S(\theta) = \sum_{j=1}^n U_0^*\,F_n(e^{i\theta})^*\cdots F_{j+1}(e^{i\theta})^*\,Q_{F_j}(\theta)\,F_{j+1}(e^{i\theta})\cdots F_n(e^{i\theta})\,U_0 \succeq 0.
 \]
-Hence $\tr Q_S(\theta)=\sum_{j=1}^n p_{a_j}(\theta)$, which is strictly positive everywhere on $\TT$ whenever $n\ge 1$ and integrates to $2\pi n$ over $[0,2\pi]$. Since all poles $1/\overline{a}_j$ lie strictly outside $\overline{\DD}$, every constructed transfer is regular on $\TT$ and free of endpoint singularities.
+Hence $\tr Q_S(\theta)=\sum_{j=1}^n p_{a_j}(\theta)$, which is strictly positive everywhere on $\TT$ whenever $n\ge 1$ and integrates to $2\pi n$ over $[0,2\pi]$. Each scalar factor $b_{a_j}(z)$ is analytic on $\overline{\DD}$ (its pole lies at $1/\overline{a}_j$ strictly outside $\overline{\DD}$ when $a_j\ne 0$, and at $\infty$ when $a_j=0$), so every constructed transfer is regular on $\overline{\DD}$ (in particular on $\TT$) and free of endpoint singularities.
 
 \section{A gauge-quotient boundary Pick corollary}
 \label{app:pick}
@@ -600,11 +600,11 @@ where the Hermitian diagonal blocks $P_{ii}\in\CC^{k\times k}$ are free.
 \begin{proof}
 This is a gauge-quotient formulation of classical matrix tangential boundary interpolation~\cite{Bolotnikov2006}. Feasible completions exist by adding sufficiently large positive diagonal blocks, and the minimum rank in~\eqref{eq:pick-min-rank} is attained in $\{0,\dots,Lk\}$.
 
-\emph{Necessity.} Suppose $S$ is a finite rational inner matrix of McMillan degree $n$, regular at $\zeta_1,\dots,\zeta_L$, with $S(\zeta_i)\ran X=\ran Y_i$. Then $S(\zeta_i)X=Y_i V_i = W_i$ for unique unitary gauges $V_i\in U(k)$. Take a minimal conservative realization $S(z)=D+zC(I_n-zA)^{-1}B$ with state space $\CC^n$ and $A$ having no eigenvalues at $\overline{\zeta}_i$. The compressed de Branges--Rovnyak kernel
+\emph{Necessity.} Suppose $S$ is a finite rational inner matrix of McMillan degree $n$, regular on $\TT$, with $S(\zeta_i)\ran X=\ran Y_i$. Then $S(\zeta_i)X=Y_i V_i = W_i$ for unique unitary gauges $V_i\in U(k)$. Take a minimal conservative realization $S(z)=D+zC(I_n-zA)^{-1}B$ on state space $\CC^n$~\cite{Gough2015,Bolotnikov2006}; minimality and regularity on $\TT$ imply that $A$ has no eigenvalues on $\TT$, so $F(z)=(I_n-zA)^{-1}BX\in\CC^{n\times k}$ is analytic on $\overline{\DD}$. By the standard realization identity for lossless rational transfers~\cite[Thms.~4.7 and~5.1]{Bolotnikov2006}, the compressed de Branges--Rovnyak kernel factors for all $z,w\in\overline{\DD}$ ($z\ne w$ on $\TT$) as
 \[
-  K_S(z,w) = X^*\,\frac{I_N - S(z)^* S(w)}{1 - \overline{z}w}\,X = \bigl((I_n - zA)^{-1}BX\bigr)^*\bigl((I_n - wA)^{-1}BX\bigr)
+  K_S(z,w) = X^*\,\frac{I_N - S(z)^* S(w)}{1 - \overline{z}w}\,X = F(z)^* F(w),
 \]
-extends smoothly to the boundary nodes $\zeta_i$; evaluating at $(\zeta_i,\zeta_j)$ produces a positive semidefinite block matrix $P$ obeying~\eqref{eq:pick-offdiag} on off-diagonal blocks with $\rank P \le n = \degMcM S$.
+extending continuously to the diagonal $z=w=\zeta_i=e^{i\theta_i}\in\TT$ as the compressed boundary angular derivative $K_S(\zeta_i,\zeta_i)=F(\zeta_i)^* F(\zeta_i)=X^* Q_S(\theta_i) X\succeq 0$. Evaluating $P_{ij}=F(\zeta_i)^* F(\zeta_j)$ at the $L$ boundary nodes therefore yields a positive semidefinite block matrix $P\succeq 0$ obeying~\eqref{eq:pick-offdiag} on all off-diagonal blocks with $\rank P \le n = \degMcM S$.
 
 \emph{Sufficiency.} Conversely, factor a minimum-rank feasible completion $P\succeq 0$ of rank $s$ as $P_{ij}=F_i^* F_j$ with $F_i\in\CC^{s\times k}$. Multiplying~\eqref{eq:pick-offdiag} by $1-\overline{\zeta}_i\zeta_j$ (and noting $1-\overline{\zeta}_i\zeta_i=0$ on the diagonal) is equivalent to equality of the Gram matrices of the block vectors
 \begin{equation}
