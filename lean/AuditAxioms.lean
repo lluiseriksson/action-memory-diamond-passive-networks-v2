@@ -1,0 +1,41 @@
+/-
+  AuditAxioms.lean
+  Independent axiom audit of all ActionMemoryDiamond theorems.
+  Verifies zero `sorryAx`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`,
+  and zero custom axioms.
+-/
+
+import ActionMemoryDiamond.DiamondAlgebra
+import ActionMemoryDiamond.PotapovRankBound
+import ActionMemoryDiamond.PickObstruction
+
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.diamond_iff_dMin
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.diamond_monotone_degree
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.diamond_collapsed_orthogonal
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.bZero_iff_dMin
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.bZero_open_upper_strict
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.topological_jump_at_zero_motion
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.unconditional_strict_upper_bound
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.greedyAllocate_sound
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.minkowski_compiler_attains
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.noisy_angle_bounds_monotone
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.noisy_degree_certificate_sound
+#print axioms ActionMemoryDiamond.OrderedPeriodModel.noisy_degree_falsifier_sound
+#print axioms ActionMemoryDiamond.intPeriodModel
+
+#print axioms ActionMemoryDiamond.SubspaceDimModel.potapov_chain_intersection_bound
+#print axioms ActionMemoryDiamond.SubspaceDimModel.potapov_degree_ge_rank
+
+#print axioms ActionMemoryDiamond.ZSqrt3I.omega_cube_eq_one
+#print axioms ActionMemoryDiamond.ZSqrt3I.a6_exact_inverse
+#print axioms ActionMemoryDiamond.ZSqrt3I.cycle_product_exact
+#print axioms ActionMemoryDiamond.ZSqrt3I.P6_hermitian
+#print axioms ActionMemoryDiamond.ZSqrt3I.P6_charpoly
+#print axioms ActionMemoryDiamond.ZSqrt3I.P6_eigenvectors
+#print axioms ActionMemoryDiamond.ZSqrt3I.P6_rank2_gram_decomposition
+#print axioms ActionMemoryDiamond.ZSqrt3I.P6_leading_minor_pos
+#print axioms ActionMemoryDiamond.ZSqrt3I.pairwise_rank1_feasible
+#print axioms ActionMemoryDiamond.CommRingModel.rank1_cycle_product_real
+#print axioms ActionMemoryDiamond.CommRingModel.no_rank1_completion_if_im_nonzero
+#print axioms ActionMemoryDiamond.NormedCycleModel.robust_cycle_telescoping
+#print axioms ActionMemoryDiamond.NormedCycleModel.robust_cycle_witness_certifies_im_nonzero

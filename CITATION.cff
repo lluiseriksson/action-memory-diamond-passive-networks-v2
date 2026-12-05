@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "The Action–Memory Diamond: Exact Resource Regions for Passive Matrix Networks"
+message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite this work."
+type: software
+authors:
+  - given-names: Lluis
+    family-names: Eriksson
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+version: "v1.0.0"
+date-released: "2026-12-05"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2"
+url: "https://airr.science/papers/ARR-2026-1CYF5ZA33T9A2AD6/"
+keywords:
+  - rational inner matrix
+  - Wigner-Smith delay
+  - McMillan degree
+  - Blaschke-Potapov product
+  - boundary Nevanlinna-Pick interpolation
+  - Lean 4

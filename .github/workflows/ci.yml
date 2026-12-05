@@ -1,0 +1,45 @@
+name: CI Verification (Lean 4.36.0 + Zero-Float SymPy + Pytest)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  lean4-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile Lean 4 modules (-DwarningAsError=true) and audit axioms
+        run: |
+          lean --version
+          cd lean
+          mkdir -p .build/ActionMemoryDiamond
+          export LEAN_PATH="$PWD/.build:$LEAN_PATH"
+          lean -DwarningAsError=true -o .build/ActionMemoryDiamond/DiamondAlgebra.olean ActionMemoryDiamond/DiamondAlgebra.lean
+          lean -DwarningAsError=true -o .build/ActionMemoryDiamond/PotapovRankBound.olean ActionMemoryDiamond/PotapovRankBound.lean
+          lean -DwarningAsError=true -o .build/ActionMemoryDiamond/PickObstruction.olean ActionMemoryDiamond/PickObstruction.lean
+          lean -DwarningAsError=true AuditAxioms.lean | tee axiom_audit.log
+          if grep -Eq "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axiom_audit.log; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install sympy numpy scipy matplotlib pytest
+      - name: Run AST-audited zero-float symbolic verifier
+        run: python src/python/verify_action_memory_diamond_v2.py
+      - name: Run pytest (-W error)
+        run: pytest -W error -v tests/test_action_memory_diamond_v2.py
