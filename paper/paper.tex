@@ -59,7 +59,7 @@ Both faces are attained. Equivalently, for $A\ge 2B$,
 \]
 The upper face is a quantized return cost: the complementary arc must rotate the subspace back, while the full-circle trace action is exactly $2\pi$ times the McMillan degree. Sufficiency is proved constructively by an explicit closed-form compiler of normalized rank-one Blaschke--Potapov gates realizing every interior point and both faces, including rank-deficient and orthogonal cases. When the endpoint subspaces coincide ($B=0$), the attainable action set changes discontinuously to $\{0\}$ for $d=0$ and $[0,2\pi d)$ (upper endpoint open) for $d\ge 1$; the trivial edge case $k=0$ obeys the same $B=0$ law.
 
-We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three mutually orthogonal target lines at cube roots of unity each admit degree-one pairwise interpolants yet jointly require minimum degree two, witnessed both by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$ and gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$ and by an explicit two-factor Blaschke--Potapov realization. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the algebraic monotonicity of the noisy certificates (conditional on Theorem~\ref{thm:diamond}), and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and exact unitary realizations are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.5}).
+We further derive fail-closed one-sided noisy degree certificates under explicit nonnegative lower angle bounds and exhibit a multi-frequency boundary warning using classical tangential boundary Nevanlinna--Pick theory: three mutually orthogonal target lines at cube roots of unity each admit degree-one pairwise interpolants yet jointly require minimum degree two, witnessed both by an exact positive semidefinite Pick completion with spectrum $(2,1,0)$ and gauge-independent cycle phase $\arg(P_{01}P_{12}P_{20})=\pi/2$ and by an explicit two-factor Blaschke--Potapov realization. The order-theoretic and algebraic diamond equivalences, the greedy surplus phase allocator, the Potapov intersection-dimension induction, the algebraic monotonicity of the noisy certificates (conditional on Theorem~\ref{thm:diamond}), and the exact $\ZZ[\sqrt{3},i]$ three-node Pick spectrum and rank-$1$ obstruction are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms), while the analytic Grassmann geodesic, Blaschke--Potapov, and boundary Pick pillars are proved analytically in the text and the closed-form trigonometric synthesis formulas and exact unitary realizations are verified symbolically by an AST-audited zero-float SymPy script alongside a separated numerical campaign archived at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.6}).
 \end{abstract}
 
 \noindent\textbf{Keywords:} rational inner matrix; Wigner--Smith delay; McMillan degree; Blaschke--Potapov product; Grassmannian; passive network; boundary Nevanlinna--Pick interpolation; formal verification.
@@ -402,7 +402,7 @@ Suppose a projector experiment supplies certified \emph{nonnegative} lower bound
 \[
   \underline{B} = \sum_{j=1}^k \underline{\beta}_j \ge 0, \qquad \underline{r} = \#\{j\in\{1,\dots,k\} : \underline{\beta}_j > 0\}.
 \]
-The explicit nonnegativity hypothesis $\underline{\beta}_j\ge 0$ guarantees both $\underline{B}\le B$ and $\underline{r}\le r$ without sign cancellation.
+The explicit nonnegativity hypothesis $\underline{\beta}_j\ge 0$ ensures $\underline{B}\ge 0$ and prevents negative entries from cancelling positive angle bounds in $\underline{B}$, while $\underline{\beta}_j\le\beta_j$ gives $\underline{B}\le B$ and $\underline{r}\le r$.
 
 \begin{corollary}[Robust memory certificate]
 \label{cor:noisy}
@@ -491,7 +491,7 @@ certifies $\operatorname{Im}(p_1 p_2 p_3)\ne 0$ and therefore excludes any rank-
 \section{Formal machine verification and reproducible audit}
 \label{sec:verification}
 
-The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.5}):
+The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~\ref{app:details}--\ref{app:pick} are self-contained and analytic. To eliminate algebraic slips, cross-reference gaps, and hidden implementation errors, we accompany this revision with a three-layer verification stack archived publicly under the MIT license at \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2} (release \texttt{v1.0.6}):
 
 \begin{enumerate}
   \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} (\path{lean/ActionMemoryDiamond/}, compiled under \texttt{lean -DwarningAsError=true} with $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{native\_decide}, and $0$ custom axioms verified by \path{AuditAxioms.lean}):
@@ -526,7 +526,7 @@ The proofs in Sections~\ref{sec:necessity}--\ref{sec:three-node} and Appendices~
     Noisy cycle witness ($\varepsilon=0.015$): rank-$2$ cert.\ / rank-$1$ false pos. & $1{,}024/1{,}024$ \;|\; $0/1{,}024$ & $1{,}024$ \;|\; $0$ \\
     \bottomrule
   \end{tabularx}
-  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.5}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
+  \caption{Summary of exact symbolic and floating-point verification interfaces reproduced by \texttt{pytest -W error} in the public repository (\texttt{v1.0.6}). Exact numerical telemetry is recorded verbatim in the repository verification output.}
   \label{tab:numerics}
 \end{table}
 
@@ -548,7 +548,7 @@ Proposition~\ref{prop:three-node} marks the boundary of the two-point theory: in
 All \LaTeX{} sources, standalone Lean~4.36.0 formal proofs, AST-audited zero-float SymPy verifiers, numerical campaign scripts, vector figures, and \texttt{pytest -W error} tests are publicly archived under the MIT license at
 \begin{center}
   \url{https://github.com/lluiseriksson/action-memory-diamond-passive-networks-v2}\\
-  (release tag \texttt{v1.0.5})
+  (release tag \texttt{v1.0.6})
 \end{center}
 with canonical AIRR.SCIENCE record at\\
 \url{https://airr.science/papers/ARR-2026-1CYF5ZA33T9A2AD6/}.
@@ -638,7 +638,7 @@ Hence the linear correspondence mapping the left vectors to the right vectors is
   A(\zeta_i F_i u) + B(Xu) = F_i u, \qquad C(\zeta_i F_i u) + D(Xu) = W_i u.
   \label{eq:lurking-eqs}
 \end{equation}
-Let $E\subset\CC^s$ be the span of all eigenvectors of the contraction $A$ with unimodular eigenvalues. If $Av=\lambda v$ with $|\lambda|=1$, then unitarity of the colligation ($A^*A+C^*C=I_s$ and $AA^*+BB^*=I_s$) gives $\|Cv\|^2=\|v\|^2-\|Av\|^2=0$, hence $Cv=0$; moreover, since $A$ is a contraction, $\|A^*v-\overline{\lambda}v\|^2 = \|A^*v\|^2 - 2\operatorname{Re}(\lambda\langle A^*v,v\rangle) + \|v\|^2 = \|A^*v\|^2 - \|v\|^2 \le 0$, whence $A^*v=\overline{\lambda}v$ and $\|B^*v\|^2=\|v\|^2-\|A^*v\|^2=0$, so $B^*v=0$. Thus $E$ reduces $A$, $E\subset\ker C$, and $\ran B\subset E^\perp$. Let $(A_0,B_0,C_0,D)$ be the compression of the colligation to $E^\perp$ (dimension $s_0\le s$), which is unitary with $\spec(A_0)\subset\DD$, so its transfer $S_0(z)=D+zC_0(I_{s_0}-zA_0)^{-1}B_0$ is finite rational inner, regular on $\TT$, and satisfies $\degMcM S_0\le s_0\le s$. Projecting~\eqref{eq:lurking-eqs} onto $E^\perp$ (using $A E\subset E$, $A E^\perp\subset E^\perp$, $\ran B\subset E^\perp$, and $E\subset\ker C$) yields $(I_{s_0}-\zeta_i A_0)P_{E^\perp}F_i u = B_0 X u$ and $\zeta_i C_0 P_{E^\perp} F_i u + D X u = W_i u$; inverting the nonsingular matrix $I_{s_0}-\zeta_i A_0$ gives $S_0(\zeta_i) X u = W_i u$ for every $i=1,\dots,L$ and $u\in\CC^k$, even if $A$ initially had an eigenvalue at $\overline{\zeta}_i$. Combining necessity and sufficiency proves~\eqref{eq:pick-min-rank}.
+Let $E\subset\CC^s$ be the span of all eigenvectors of the contraction $A$ with unimodular eigenvalues. If $Av=\lambda v$ with $|\lambda|=1$, then unitarity of the colligation ($A^*A+C^*C=I_s$ and $AA^*+BB^*=I_s$) gives $\|Cv\|^2=\|v\|^2-\|Av\|^2=0$, hence $Cv=0$; moreover, since $A$ is a contraction and $\langle A^* v, v\rangle = v^* A v = \lambda\|v\|^2$, we have $\|A^*v-\overline{\lambda}v\|^2 = \|A^*v\|^2 - 2\operatorname{Re}(\overline{\lambda}\langle A^*v,v\rangle) + \|v\|^2 = \|A^*v\|^2 - \|v\|^2 \le 0$, whence $A^*v=\overline{\lambda}v$ and $\|B^*v\|^2=\|v\|^2-\|A^*v\|^2=0$, so $B^*v=0$. Thus $E$ reduces $A$, $E\subset\ker C$, and $\ran B\subset E^\perp$. Let $(A_0,B_0,C_0,D)$ be the compression of the colligation to $E^\perp$ (dimension $s_0\le s$), which is unitary with $\spec(A_0)\subset\DD$, so its transfer $S_0(z)=D+zC_0(I_{s_0}-zA_0)^{-1}B_0$ is finite rational inner, regular on $\TT$, and satisfies $\degMcM S_0\le s_0\le s$. Projecting~\eqref{eq:lurking-eqs} onto $E^\perp$ (using $A E\subset E$, $A E^\perp\subset E^\perp$, $\ran B\subset E^\perp$, and $E\subset\ker C$) yields $(I_{s_0}-\zeta_i A_0)P_{E^\perp}F_i u = B_0 X u$ and $\zeta_i C_0 P_{E^\perp} F_i u + D X u = W_i u$; inverting the nonsingular matrix $I_{s_0}-\zeta_i A_0$ gives $S_0(\zeta_i) X u = W_i u$ for every $i=1,\dots,L$ and $u\in\CC^k$, even if $A$ initially had an eigenvalue at $\overline{\zeta}_i$. Combining necessity and sufficiency proves~\eqref{eq:pick-min-rank}.
 \end{proof}
 
 \section{Compiler and verification contract}
